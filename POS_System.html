@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POS System - Multi-item Checkout</title>
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  margin:0; padding:0;
+  display:flex; justify-content:center; align-items:flex-start;
+  min-height:100vh; color:#333;
+}
+.screen { width:100%; max-width:520px; padding:18px; margin-top:20px; }
+.card { background:#fff; border-radius:12px; padding:20px; box-shadow:0 8px 25px rgba(0,0,0,0.25); }
+input, select { width:calc(100% - 20px); padding:10px; margin:6px 0; border-radius:6px; border:1px solid #ccc; font-size:16px; }
+button { padding:10px 15px; margin:6px 6px 12px 0; border:none; border-radius:6px; background:#2575fc; color:#fff; font-size:16px; cursor:pointer; transition:background 0.3s; }
+button:hover { background:#1a5dcc; }
+.logout-btn { background:#ff4d4f; }
+.logout-btn:hover { background:#d12f2f; }
+h2,h3 { margin:10px 0; color:#2575fc; }
+.message { font-weight:600; margin-top:10px; white-space:pre-line; background:#f9f9f9; padding:10px; border-radius:6px; font-size:14px; }
+.table div { display:flex; justify-content:space-between; padding:8px 10px; border-bottom:1px solid #eee; align-items:center; }
+.table div:nth-child(odd) { background:#f8f8f8; }
+.password-wrapper { position:relative; }
+.password-wrapper span { position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer; }
+.hidden { display:none; }
+pre { font-size:14px; }
+.analytics { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0 6px; }
+.card-kpi { background:#f6f9ff; border:1px solid #e5efff; border-radius:10px; padding:12px; }
+.kpi-title { font-size:12px; letter-spacing:0.4px; color:#456bd1; text-transform:uppercase; }
+.kpi-value { font-size:18px; font-weight:700; margin-top:6px; }
+.kpi-sub { font-size:12px; color:#666; margin-top:2px; }
+#cart-table { border-collapse: collapse; width: 100%; margin-top:10px; }
+#cart-table th, #cart-table td { border:1px solid #ddd; padding:6px; text-align:left; font-size:14px; }
+#cart-table th { background:#f0f4ff; }
+.row { display:flex; gap:6px; align-items:center; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<!-- Login / Sign-up -->
+<div id="login-screen" class="screen">
+  <div class="card">
+    <h2>Login / Sign Up</h2>
+    <input type="text" id="username" placeholder="Username">
+    <div class="password-wrapper">
+      <input type="password" id="password" placeholder="Password">
+      <span id="toggle-password">👁️</span>
+    </div>
+    <select id="role">
+      <option value="cashier">Cashier</option>
+      <option value="admin">Admin</option>
+    </select>
+    <button onclick="login()">Login</button>
+    <button onclick="signup()">Sign Up</button>
+    <p id="login-msg" class="message"></p>
+  </div>
+</div>
+
+<!-- Admin Dashboard -->
+<div id="admin-dashboard" class="screen hidden">
+  <div class="card">
+    <h2>Admin Dashboard</h2>
+    <h3>Sales Analytics</h3>
+    <div class="analytics" id="analytics-grid"></div>
+    <div class="row"><button onclick="renderAnalytics()">Refresh Analytics</button></div>
+    <input type="text" id="admin-search" placeholder="Search inventory" onkeyup="renderInventory()">
+    <h3>Inventory</h3>
+    <div id="inventory-list" class="table"></div>
+    <h3>Add New Item</h3>
+    <input type="text" id="new-item-name" placeholder="Name">
+    <input type="number" id="new-item-price" placeholder="Price">
+    <input type="number" id="new-item-qty" placeholder="Quantity">
+    <button onclick="addItem()">Add Item</button>
+    <h3>Sales Report</h3>
+    <input type="text" id="sales-search" placeholder="Search past sales (by item)" onkeyup="renderSalesReport()">
+    <button onclick="exportSales()">Export CSV</button>
+    <div id="sales-report" class="table"></div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+    <p id="admin-msg" class="message"></p>
+  </div>
+</div>
+
+<!-- Cashier Dashboard -->
+<div id="cashier-dashboard" class="screen hidden">
+  <div class="card">
+    <h2>Cashier Dashboard</h2>
+    <input type="text" id="cashier-search" placeholder="Search inventory" onkeyup="renderCashierInventory()">
+    <div id="cashier-inventory" class="table"></div>
+    <h3>Cart</h3>
+    <table id="cart-table" class="hidden">
+      <thead><tr><th>Item</th><th>Qty</th><th>Subtotal</th><th>Action</th></tr></thead>
+      <tbody id="cart-body"></tbody>
+    </table>
+    <div id="cart-total" class="hidden" style="margin-top:6px;font-weight:700;"></div>
+    <div id="checkout-section" class="hidden" style="margin-top:10px;">
+      <input type="number" id="amount-paid" placeholder="Amount Paid">
+      <button onclick="checkout()">Checkout</button>
+    </div>
+    <div id="receipt-section" class="hidden" style="margin-top:10px;">
+      <h3>Receipt</h3>
+      <pre id="receipt-text" class="message mono"></pre>
+      <button onclick="printReceipt()">🖨️ Print / Save PDF</button>
+    </div>
+    <p id="cashier-msg" class="message"></p>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<script>
+// Full JS logic goes here (same as final code block above)
+</script>
+</body>
+</html>
